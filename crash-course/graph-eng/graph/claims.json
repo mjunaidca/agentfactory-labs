@@ -1,0 +1,24 @@
+[
+  { "id": "claim_0004", "subject": "test_payments_flaky", "predicate": "diagnosed_as",
+    "object": "race_condition", "confidence": 0.4,
+    "source": { "kind": "inference" },
+    "produced_by": "run_2026-07-14-triage", "created": "2026-07-14" },
+
+  { "id": "claim_0007", "subject": "test_payments_flaky", "predicate": "diagnosed_as",
+    "object": "tz_default_utc", "confidence": 0.9,
+    "source": { "kind": "tool_output", "command": "pytest tests/test_payments.py -x",
+                "exit_code": 1, "ref": "evidence/run_2026-07-21-triage.log#L88-L94",
+                "captured": "2026-07-21T09:14:22Z" },
+    "produced_by": "run_2026-07-21-triage", "supersedes": "claim_0004", "created": "2026-07-21" },
+
+  { "id": "claim_0011", "subject": "vendor_x", "predicate": "supplied",
+    "object": "component_z", "confidence": 0.94,
+    "source": { "kind": "document", "ref": "evidence/contract.pdf#p3",
+                "captured": "2026-07-15T11:02:00Z" },
+    "produced_by": "run_2026-07-15-intake", "created": "2026-07-15" },
+
+  { "id": "claim_0013", "subject": "component_z", "predicate": "suspected_in",
+    "object": "incident_y", "confidence": 0.5,
+    "source": { "kind": "agent_log", "ref": "evidence/run_2026-07-16-analysis.log#L12" },
+    "produced_by": "run_2026-07-16-analysis", "created": "2026-07-16" }
+]

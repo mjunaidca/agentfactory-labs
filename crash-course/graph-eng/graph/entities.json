@@ -1,0 +1,11 @@
+[
+  { "id": "test_payments_flaky", "type": "TEST",
+    "aliases": ["tests/test_payments.py::test_tz", "the flaky payments test"],
+    "first_seen": "2026-07-14" },
+  { "id": "vendor_x", "type": "ORG",
+    "aliases": ["Vendor X", "Vendor X Ltd"], "first_seen": "2026-07-15" },
+  { "id": "component_z", "type": "PART",
+    "aliases": ["Component Z", "part Z"], "first_seen": "2026-07-15" },
+  { "id": "incident_y", "type": "INCIDENT",
+    "aliases": ["Incident Y", "the July outage"], "first_seen": "2026-07-16" }
+]

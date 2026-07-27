@@ -9,6 +9,7 @@ Each project is small on purpose. It exists so you can **run one idea** and watc
 | Course | Projects |
 | ------ | -------- |
 | [Loop Engineering](loop-eng/) | 5 projects |
+| [Graph Engineering](graph-eng/) | 17 runnable concept demos |
 
 ## How to use these
 

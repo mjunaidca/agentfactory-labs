@@ -1,0 +1,15 @@
+{ "nodes": [
+    {"id":"triage_loop","kind":"execution_loop","metric":"issues_closed_per_day","owns_own_target":true},
+    {"id":"review_loop","kind":"execution_loop","metric":"verdict_accuracy"},
+    {"id":"changelog_loop","kind":"execution_loop","metric":"entries_per_week"},
+    {"id":"audit_loop","kind":"improvement_loop","metric":"do_the_numbers_touch_reality"},
+    {"id":"human_gate","kind":"human"},
+    {"id":"check_py","kind":"frozen_node"},
+    {"id":"real_outcomes","kind":"anchor"} ],
+  "edges": [
+    {"from":"triage_loop","to":"review_loop","verb":"fires"},
+    {"from":"review_loop","to":"human_gate","verb":"escalates"},
+    {"from":"audit_loop","to":"triage_loop","verb":"audits"},
+    {"from":"audit_loop","to":"human_gate","verb":"proposes"},
+    {"from":"review_loop","to":"real_outcomes","verb":"settles_against"},
+    {"from":"check_py","to":"review_loop","verb":"constrains"} ] }

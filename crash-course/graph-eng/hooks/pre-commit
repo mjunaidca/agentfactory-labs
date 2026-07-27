@@ -1,0 +1,24 @@
+#!/bin/sh
+# .git/hooks/pre-commit — the graph gate (jq only, no framework)
+C=graph/claims.json
+fail() { echo "claims.json: $1 — commit blocked"; exit 1; }
+
+# 1. required fields on every claim
+jq -e 'all(.[]; has("id") and has("subject") and has("predicate")
+  and has("object") and has("source") and has("produced_by"))' "$C" \
+  >/dev/null || fail "a claim is missing a required field"
+
+# 2. ids are unique
+[ "$(jq 'length' "$C")" = "$(jq '[.[].id] | unique | length' "$C")" ] \
+  || fail "duplicate claim id"
+
+# 3. every supersedes target exists
+jq -e --argjson ids "$(jq '[.[].id]' "$C")" \
+  'all(.[]; (has("supersedes") | not) or (.supersedes | IN($ids[])))' "$C" \
+  >/dev/null || fail "supersedes points at a claim that does not exist"
+
+# 4. append-only: nothing already committed may change
+git show HEAD:"$C" 2>/dev/null > /tmp/old.json || exit 0
+jq -e --slurpfile new "$C" \
+  'all(.[]; . as $o | $new[0] | any(.[]; . == $o))' /tmp/old.json \
+  >/dev/null || fail "an existing claim was modified or removed"

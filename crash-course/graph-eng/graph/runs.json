@@ -1,0 +1,10 @@
+[
+  { "id": "run_2026-07-14-triage", "beat": "morning-triage", "tool": "claude-code",
+    "evidence": [], "claims_written": ["claim_0004"], "verdict": "PASS" },
+  { "id": "run_2026-07-15-intake", "beat": "vendor-intake", "tool": "opencode",
+    "evidence": ["evidence/contract.pdf"], "claims_written": ["claim_0011"], "verdict": "PASS" },
+  { "id": "run_2026-07-16-analysis", "beat": "incident-analysis", "tool": "claude-code",
+    "evidence": ["evidence/run_2026-07-16-analysis.log"], "claims_written": ["claim_0013"], "verdict": "PASS" },
+  { "id": "run_2026-07-21-triage", "beat": "morning-triage", "tool": "claude-code",
+    "evidence": ["evidence/run_2026-07-21-triage.log"], "claims_written": ["claim_0007"], "verdict": "PASS" }
+]
